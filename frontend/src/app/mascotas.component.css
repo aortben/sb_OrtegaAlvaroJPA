@@ -1,0 +1,28 @@
+.container { 
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 10px;
+}
+
+.header-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  margin-top: 10px;
+}
+
+.table-container { 
+  overflow: auto;
+  background: white;
+  border-radius: 4px;
+}
+
+.pet-photo {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+  vertical-align: middle;
+  border: 2px solid #eee;
+}

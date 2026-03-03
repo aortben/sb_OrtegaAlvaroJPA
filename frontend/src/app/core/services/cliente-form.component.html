@@ -1,0 +1,46 @@
+<div class="container">
+  <h2>{{ isEditMode ? 'Editar' : 'Nuevo' }} Cliente</h2>
+  
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="form-container">
+    
+    <mat-form-field appearance="fill">
+      <mat-label>Nombre</mat-label>
+      <input matInput formControlName="nombre" placeholder="Ej: Juan">
+      <mat-error *ngIf="form.get('nombre')?.hasError('required')">El nombre es obligatorio</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Apellidos</mat-label>
+      <input matInput formControlName="apellidos" placeholder="Ej: Pérez">
+      <mat-error *ngIf="form.get('apellidos')?.hasError('required')">Los apellidos son obligatorios</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>DNI</mat-label>
+      <input matInput formControlName="dni" placeholder="12345678A">
+      <mat-error *ngIf="form.get('dni')?.hasError('pattern')">Formato inválido (8 números + Letra)</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Teléfono (+34...)</mat-label>
+      <input matInput formControlName="telefono" placeholder="+34 600123456">
+      <mat-error *ngIf="form.get('telefono')?.hasError('pattern')">Debe empezar por +34 seguido de 9 dígitos</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Email</mat-label>
+      <input matInput formControlName="email" placeholder="correo@ejemplo.com">
+      <mat-error *ngIf="form.get('email')?.hasError('email')">Email inválido</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Dirección</mat-label>
+      <textarea matInput formControlName="direccion"></textarea>
+    </mat-form-field>
+
+    <div class="actions">
+      <button mat-button type="button" routerLink="/clientes">Cancelar</button>
+      <button mat-raised-button color="primary" type="submit" [disabled]="form.invalid">Guardar</button>
+    </div>
+  </form>
+</div>
