@@ -1,0 +1,35 @@
+<div class="login-container">
+  <mat-card class="login-card">
+    <mat-card-header>
+      <mat-icon class="login-icon">pets</mat-icon>
+      <mat-card-title>Clínica Veterinaria</mat-card-title>
+      <mat-card-subtitle>Iniciar Sesión</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form (ngSubmit)="onSubmit()" class="login-form">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Email</mat-label>
+          <input matInput type="email" [(ngModel)]="email" name="email"
+                 placeholder="correo@ejemplo.com" required>
+          <mat-icon matSuffix>email</mat-icon>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Contraseña</mat-label>
+          <input matInput type="password" [(ngModel)]="password" name="password"
+                 placeholder="Ingrese su contraseña" required>
+          <mat-icon matSuffix>lock</mat-icon>
+        </mat-form-field>
+
+        <p *ngIf="error" class="error-message">{{ error }}</p>
+
+        <button mat-raised-button color="primary" type="submit"
+                [disabled]="!email || !password || loading" class="full-width submit-btn">
+          <mat-icon *ngIf="!loading">login</mat-icon>
+          {{ loading ? 'Iniciando...' : 'Entrar' }}
+        </button>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

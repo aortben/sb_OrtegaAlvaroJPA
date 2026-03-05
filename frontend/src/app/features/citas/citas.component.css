@@ -1,0 +1,66 @@
+.container {
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.header-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.actions-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.search-field {
+    width: 250px;
+}
+
+.table-container {
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+table {
+    width: 100%;
+}
+
+h1 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.estado-badge {
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.estado-pendiente {
+    background: #fff3e0;
+    color: #e65100;
+}
+
+.estado-confirmada {
+    background: #e3f2fd;
+    color: #1565c0;
+}
+
+.estado-completada {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.estado-cancelada {
+    background: #fce4ec;
+    color: #c62828;
+}

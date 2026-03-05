@@ -33,3 +33,5 @@ public class RegistroDTO {
     private String numeroColegiado; // Para VETERINARIO
     private String especialidad; // Para VETERINARIO
 }
+
+

@@ -1,0 +1,55 @@
+<div class="container">
+    <div class="header-actions">
+        <h1>Gestión de Citas</h1>
+        <div class="actions-right">
+            <mat-form-field appearance="outline" class="search-field"><mat-label>Buscar</mat-label>
+                <input matInput [(ngModel)]="searchTerm" (keyup.enter)="onSearch()" placeholder="Buscar cita...">
+                <mat-icon matSuffix (click)="onSearch()" style="cursor:pointer">search</mat-icon>
+            </mat-form-field>
+            <button mat-raised-button color="primary" routerLink="/citas/new"
+                *ngIf="authService.isVeterinario()"><mat-icon>add</mat-icon> Nueva Cita</button>
+        </div>
+    </div>
+    <div class="mat-elevation-z4 table-container">
+        <table mat-table [dataSource]="dataSource">
+            <ng-container matColumnDef="fechaHora">
+                <th mat-header-cell *matHeaderCellDef>Fecha</th>
+                <td mat-cell *matCellDef="let e">{{e.fechaHora | date:'dd/MM/yyyy HH:mm'}}</td>
+            </ng-container>
+            <ng-container matColumnDef="mascotaNombre">
+                <th mat-header-cell *matHeaderCellDef>Mascota</th>
+                <td mat-cell *matCellDef="let e">{{e.mascotaNombre}}</td>
+            </ng-container>
+            <ng-container matColumnDef="veterinarioNombre">
+                <th mat-header-cell *matHeaderCellDef>Veterinario</th>
+                <td mat-cell *matCellDef="let e">{{e.veterinarioNombre}}</td>
+            </ng-container>
+            <ng-container matColumnDef="motivo">
+                <th mat-header-cell *matHeaderCellDef>Motivo</th>
+                <td mat-cell *matCellDef="let e">{{e.motivo}}</td>
+            </ng-container>
+            <ng-container matColumnDef="estado">
+                <th mat-header-cell *matHeaderCellDef>Estado</th>
+                <td mat-cell *matCellDef="let e"><span class="estado-badge"
+                        [ngClass]="'estado-' + (e.estado || '').toLowerCase()">{{e.estado}}</span></td>
+            </ng-container>
+            <ng-container matColumnDef="costeTotal">
+                <th mat-header-cell *matHeaderCellDef>Coste</th>
+                <td mat-cell *matCellDef="let e">{{e.costeTotal | currency:'EUR'}}</td>
+            </ng-container>
+            <ng-container matColumnDef="actions">
+                <th mat-header-cell *matHeaderCellDef>Acciones</th>
+                <td mat-cell *matCellDef="let e">
+                    <button mat-icon-button color="primary" [routerLink]="['/citas/edit', e.id]"
+                        *ngIf="authService.isVeterinario()"><mat-icon>edit</mat-icon></button>
+                    <button mat-icon-button color="warn" (click)="deleteCita(e.id)"
+                        *ngIf="authService.isVeterinario()"><mat-icon>delete</mat-icon></button>
+                </td>
+            </ng-container>
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+        <mat-paginator [length]="totalElements" [pageSize]="pageSize" [pageSizeOptions]="[5, 10, 20]"
+            (page)="handlePageEvent($event)" showFirstLastButtons></mat-paginator>
+    </div>
+</div>

@@ -1,19 +1,23 @@
-<ng-container *ngIf="isLoggedIn$ | async; else fullScreen">
+<ng-container *ngIf="authService.isLoggedInSync(); else fullScreen">
   <div class="app-layout">
     <mat-toolbar color="primary" class="main-toolbar mat-elevation-z4">
       <div class="toolbar-left">
         <mat-icon class="logo-icon">pets</mat-icon>
         <span class="brand-name">{{ title }}</span>
         <nav class="nav-links">
+          <button mat-button routerLink="/dashboard" routerLinkActive="active-link">Dashboard</button>
           <button mat-button routerLink="/clientes" routerLinkActive="active-link">Clientes</button>
           <button mat-button routerLink="/mascotas" routerLinkActive="active-link">Mascotas</button>
-          <button mat-button *ngIf="isAdmin$ | async" routerLink="/veterinarios" routerLinkActive="active-link">Veterinarios</button>
+          <button mat-button routerLink="/veterinarios" routerLinkActive="active-link"
+            *ngIf="authService.isVeterinario()">Veterinarios</button>
           <button mat-button routerLink="/citas" routerLinkActive="active-link">Citas</button>
+          <button mat-button routerLink="/tratamientos" routerLinkActive="active-link">Tratamientos</button>
         </nav>
       </div>
 
       <div class="toolbar-right">
-        <span class="welcome-message" *ngIf="username$ | async as user">Hola, {{ user }}</span>
+        <span class="welcome-message">Hola, {{ authService.getUsername() }}</span>
+        <span class="role-badge" *ngIf="authService.isVeterinario()">VET</span>
         <button mat-icon-button (click)="logout()" aria-label="Cerrar sesión" matTooltip="Cerrar Sesión">
           <mat-icon>logout</mat-icon>
         </button>
@@ -25,7 +29,7 @@
     </main>
 
     <footer class="app-footer">
-      <p>&copy; 2024 Clínica Veterinaria. Todos los derechos reservados.</p>
+      <p>&copy; 2026 Clínica Veterinaria — Álvaro Ortega Benítez</p>
     </footer>
   </div>
 </ng-container>

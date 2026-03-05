@@ -13,7 +13,8 @@
   z-index: 1000;
 }
 
-.toolbar-left, .toolbar-right {
+.toolbar-left,
+.toolbar-right {
   display: flex;
   align-items: center;
 }
@@ -44,13 +45,28 @@
 
 .welcome-message {
   font-size: 0.9em;
-  margin-right: 15px;
+  margin-right: 8px;
+}
+
+.role-badge {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  margin-right: 8px;
+}
+
+.toolbar-right {
+  gap: 4px;
 }
 
 .main-content {
-  flex: 1; /* Esto hace que el contenido ocupe el espacio restante */
+  flex: 1;
+  /* Esto hace que el contenido ocupe el espacio restante */
   padding: 20px;
-  background-color: #f5f5f5; /* Un gris muy suave, típico de fondos de apps */
+  background-color: #f5f5f5;
+  /* Un gris muy suave, típico de fondos de apps */
 }
 
 .app-footer {

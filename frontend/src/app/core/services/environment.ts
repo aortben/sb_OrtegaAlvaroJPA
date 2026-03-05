@@ -1,4 +1,5 @@
+/** Configuración del entorno de desarrollo. apiUrl apunta al proxy del backend. */
 export const environment = {
   production: false,
-  apiUrl: 'http://localhost:8081'
+  apiUrl: '/api'
 };

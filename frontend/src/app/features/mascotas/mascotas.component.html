@@ -1,0 +1,59 @@
+<div class="container">
+    <div class="header-actions">
+        <h1>Gestión de Mascotas</h1>
+        <div class="actions-right">
+            <mat-form-field appearance="outline" class="search-field">
+                <mat-label>Buscar</mat-label>
+                <input matInput [(ngModel)]="searchTerm" (keyup.enter)="onSearch()" placeholder="Buscar mascota...">
+                <mat-icon matSuffix (click)="onSearch()" style="cursor:pointer">search</mat-icon>
+            </mat-form-field>
+            <button mat-raised-button color="primary" routerLink="/mascotas/new" *ngIf="authService.isVeterinario()">
+                <mat-icon>add</mat-icon> Nueva Mascota
+            </button>
+        </div>
+    </div>
+    <div class="mat-elevation-z4 table-container">
+        <table mat-table [dataSource]="dataSource">
+            <ng-container matColumnDef="imagenUrl">
+                <th mat-header-cell *matHeaderCellDef> Foto </th>
+                <td mat-cell *matCellDef="let e">
+                    <img [src]="e.imagenUrl || 'https://via.placeholder.com/40x40?text=🐾'" alt="Foto"
+                        class="pet-photo">
+                </td>
+            </ng-container>
+            <ng-container matColumnDef="nombre">
+                <th mat-header-cell *matHeaderCellDef> Nombre </th>
+                <td mat-cell *matCellDef="let e"> {{e.nombre}} </td>
+            </ng-container>
+            <ng-container matColumnDef="especie">
+                <th mat-header-cell *matHeaderCellDef> Especie </th>
+                <td mat-cell *matCellDef="let e"> {{e.especie}} </td>
+            </ng-container>
+            <ng-container matColumnDef="raza">
+                <th mat-header-cell *matHeaderCellDef> Raza </th>
+                <td mat-cell *matCellDef="let e"> {{e.raza}} </td>
+            </ng-container>
+            <ng-container matColumnDef="peso">
+                <th mat-header-cell *matHeaderCellDef> Peso (kg) </th>
+                <td mat-cell *matCellDef="let e"> {{e.peso}} </td>
+            </ng-container>
+            <ng-container matColumnDef="clienteNombre">
+                <th mat-header-cell *matHeaderCellDef> Propietario </th>
+                <td mat-cell *matCellDef="let e"> {{e.clienteNombre || 'No asignado'}} </td>
+            </ng-container>
+            <ng-container matColumnDef="actions">
+                <th mat-header-cell *matHeaderCellDef> Acciones </th>
+                <td mat-cell *matCellDef="let e">
+                    <button mat-icon-button color="primary" [routerLink]="['/mascotas/edit', e.id]"
+                        *ngIf="authService.isVeterinario()"><mat-icon>edit</mat-icon></button>
+                    <button mat-icon-button color="warn" (click)="deleteMascota(e.id)"
+                        *ngIf="authService.isVeterinario()"><mat-icon>delete</mat-icon></button>
+                </td>
+            </ng-container>
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let e; columns: displayedColumns;"></tr>
+        </table>
+        <mat-paginator [length]="totalElements" [pageSize]="pageSize" [pageSizeOptions]="[5, 10, 20]"
+            (page)="handlePageEvent($event)" showFirstLastButtons></mat-paginator>
+    </div>
+</div>

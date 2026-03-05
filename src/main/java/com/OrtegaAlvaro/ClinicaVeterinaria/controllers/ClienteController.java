@@ -61,7 +61,11 @@ public class ClienteController {
         }
 
         // VETERINARIO ve todos
-        Pageable pageable = PageRequest.of(page, size, Sort.by(sort));
+        String[] sortParams = sort.split(",");
+        Sort sortObj = sortParams.length == 2
+                ? Sort.by(Sort.Direction.fromString(sortParams[1]), sortParams[0])
+                : Sort.by(sort);
+        Pageable pageable = PageRequest.of(page, size, sortObj);
         Page<Cliente> clientes = clienteService.findAll(pageable, search);
         return ResponseEntity.ok(clientes.map(this::toDTO));
     }

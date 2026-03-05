@@ -43,5 +43,5 @@ INSERT INTO tratamiento (descripcion, medicamento, precio, observaciones, cita_i
 ('Sutura Menor', NULL, 40.00, 'Retirar puntos en 7 días.', 5);
 
 INSERT INTO usuario (email, password, rol, cliente_id, veterinario_id) VALUES
-('vet@test.com', '$2y$10$wO3tnt2j8BntEhm6Y.HwHOHn8HXYs0/i1FwN.UjG/UvB4Z8mZ284q', 'VETERINARIO', NULL, 1),
-('cliente@test.com', '$2y$10$wO3tnt2j8BntEhm6Y.HwHOHn8HXYs0/i1FwN.UjG/UvB4Z8mZ284q', 'CLIENTE', 1, NULL);
+('vet@test.com', '$2a$10$VOm5r4NbY5vFjPlWH0eQtejLk.o/vNWiWSeMm/FnKMmAB2DDUneXa', 'VETERINARIO', NULL, 1),
+('cliente@test.com', '$2a$10$VOm5r4NbY5vFjPlWH0eQtejLk.o/vNWiWSeMm/FnKMmAB2DDUneXa', 'CLIENTE', 1, NULL);

@@ -77,7 +77,11 @@ public class MascotaController {
         }
 
         // VETERINARIO ve todas
-        Pageable pageable = PageRequest.of(page, size, Sort.by(sort));
+        String[] sortParams = sort.split(",");
+        Sort sortObj = sortParams.length == 2
+                ? Sort.by(Sort.Direction.fromString(sortParams[1]), sortParams[0])
+                : Sort.by(sort);
+        Pageable pageable = PageRequest.of(page, size, sortObj);
         Page<Mascota> mascotas = mascotaService.findAll(pageable, search);
         return ResponseEntity.ok(mascotas.map(this::toDTO));
     }
@@ -209,7 +213,7 @@ public class MascotaController {
         try {
             contentType = request.getServletContext().getMimeType(resource.getFile().getAbsolutePath());
         } catch (Exception ex) {
-            // Ignorar
+            // No se pudo determinar el tipo de archivo, se usará el tipo por defecto
         }
 
         if (contentType == null) {

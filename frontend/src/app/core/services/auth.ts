@@ -2,103 +2,96 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { BehaviorSubject, Observable, tap, map } from 'rxjs';
-import { jwtDecode } from 'jwt-decode'; 
-import { environment } from '../../../environments/environment';
+import { jwtDecode } from 'jwt-decode';
+import { environment } from './environment';
 
+export interface AuthResponse {
+  token: string;
+  email: string;
+  rol: 'CLIENTE' | 'VETERINARIO';
+}
+
+/**
+ * Servicio de autenticación.
+ * Gestiona el login, logout, almacenamiento del token JWT y control de roles.
+ */
 @Injectable({
   providedIn: 'root',
 })
 export class AuthService {
-  // BehaviorSubject almacena el token y permite a otros componentes reaccionar cuando cambia.
-  private token = new BehaviorSubject<string | null>(null);
+  private token = new BehaviorSubject<string | null>(localStorage.getItem('jwt_token'));
+  private userEmail = new BehaviorSubject<string | null>(localStorage.getItem('user_email'));
+  private userRol = new BehaviorSubject<string | null>(localStorage.getItem('user_rol'));
 
   constructor(
     private http: HttpClient,
     private router: Router,
-  ) {}
+  ) { }
 
-  login(username: string, password: string): Observable<{ token: string }> {
-    return this.http.post<{ token: string }>(
-      `${environment.apiUrl}/auth/login`, 
-      { username, password },
+  /** Envía las credenciales al backend y almacena el token JWT si son correctas. */
+  login(email: string, password: string): Observable<AuthResponse> {
+    return this.http.post<AuthResponse>(
+      `${environment.apiUrl}/auth/iniciar-sesion`,
+      { email, password },
       { headers: new HttpHeaders({ 'Content-Type': 'application/json' }) }
     ).pipe(
       tap(response => {
-        this.setToken(response.token); // Guardamos el token
+        this.setToken(response.token);
+        this.userEmail.next(response.email);
+        this.userRol.next(response.rol);
+        localStorage.setItem('user_email', response.email);
+        localStorage.setItem('user_rol', response.rol);
       })
     );
   }
 
-  /**
-   * Almacena el token de autenticación en el BehaviorSubject.
-   * @param token - Token recibido tras una autenticación exitosa.
-   */
+  /** Guarda el token en localStorage y actualiza el BehaviorSubject. */
   setToken(token: string): void {
-    this.token.next(token); // Actualiza el valor del token.
+    this.token.next(token);
+    localStorage.setItem('jwt_token', token);
   }
 
-  /**
-   * Obtiene el token actual almacenado en el BehaviorSubject.
-   * @returns El token actual o null si no está definido.
-   */
+  /** Devuelve el token JWT actual (o null si no hay sesión). */
   getToken(): string | null {
     return this.token.value;
   }
 
-  /**
-   * Devuelve un observable que emite el estado de autenticación basado en la existencia del token.
-   * @returns Observable<boolean>
-   */
+  /** Observable que indica si el usuario está logueado (para suscripciones reactivas). */
   isLoggedIn(): Observable<boolean> {
-    // Verifica si el token existe y emite un valor booleano.
     return this.token.asObservable().pipe(map((token: string | null) => !!token));
   }
 
-  /**
-   * Cierra sesión: borra el token, desconecta WebSockets y redirige al usuario.
-   */
+  /** Comprobación síncrona de si hay sesión activa (`true`/`false` directo). */
+  isLoggedInSync(): boolean {
+    return !!this.token.value;
+  }
+
+  /** Cierra la sesión: borra token, email y rol del localStorage y redirige al login. */
   logout(): void {
     this.token.next(null);
-    this.router.navigate(['/']);
+    this.userEmail.next(null);
+    this.userRol.next(null);
+    localStorage.removeItem('jwt_token');
+    localStorage.removeItem('user_email');
+    localStorage.removeItem('user_rol');
+    this.router.navigate(['/login']);
   }
 
-  /**
-   * Extrae el nombre de usuario desde el token JWT.
-   * @returns Nombre de usuario o `null` si el token es inválido.
-   */
   getUsername(): string | null {
-    const token = this.getToken();
-    if (!token) return null;
-
-    try {
-      const decodedToken: any = jwtDecode(token);
-      return decodedToken.sub || null; // `sub` es el campo estándar en JWT para el username.
-    } catch (error) {
-      console.error('❌ Error al decodificar el token:', error);
-      return null;
-    }
+    return this.userEmail.value;
   }
 
-  /**
-   * Obtiene los roles del usuario desde el token.
-   * Asume que el backend envía los roles en 'authorities' o 'roles'.
-   */
-  getRoles(): string[] {
-    const token = this.getToken();
-    if (!token) return [];
-
-    try {
-      const decodedToken: any = jwtDecode(token);
-      return decodedToken.authorities || decodedToken.roles || [];
-    } catch (error) {
-      return [];
-    }
+  getRol(): string | null {
+    return this.userRol.value;
   }
 
-  /**
-   * Verifica si el usuario tiene rol de administrador (Veterinario).
-   */
-  isAdmin(): boolean {
-    return this.getRoles().includes('ROLE_ADMIN');
+  /** Comprueba si el usuario actual tiene rol VETERINARIO. */
+  isVeterinario(): boolean {
+    return this.userRol.value === 'VETERINARIO';
+  }
+
+  /** Comprueba si el usuario actual tiene rol CLIENTE. */
+  isCliente(): boolean {
+    return this.userRol.value === 'CLIENTE';
   }
 }

@@ -1,36 +1,29 @@
 import { Routes } from '@angular/router';
-import { ClientesComponent } from './features/clientes/clientes'; // Asegúrate de que la ruta sea correcta
-import { ClienteFormComponent } from './features/clientes/form/cliente-form.component';
-// Importa aquí tus componentes de Login, Home, etc.
-import { LoginComponent } from './features/auth/login/login.component';
 import { authGuard } from './core/guards/auth.guard';
-import { MascotasComponent } from './features/mascotas/mascotas.component';
-import { MascotaFormComponent } from './features/mascotas/form/mascota-form.component';
-import { VeterinariosComponent } from './features/veterinarios/veterinarios.component';
-import { VeterinarioFormComponent } from './features/veterinarios/form/veterinario-form.component';
-import { CitasComponent } from './features/citas/citas.component';
-import { CitaFormComponent } from './features/citas/form/cita-form.component';
 
+/**
+ * Definición de rutas de la aplicación.
+ * Las rutas protegidas usan canActivate con authGuard para que solo los usuarios logueados puedan acceder.
+ * Cada ruta usa lazy loading (loadComponent) para cargar los componentes bajo demanda.
+ */
 export const routes: Routes = [
-  { path: '', redirectTo: '/login', pathMatch: 'full' },
-  { path: 'login', component: LoginComponent },
-  
-  // Rutas de Clientes
-  { path: 'clientes', component: ClientesComponent, canActivate: [authGuard] },
-  { path: 'clientes/new', component: ClienteFormComponent, canActivate: [authGuard] },
-  { path: 'clientes/edit/:id', component: ClienteFormComponent, canActivate: [authGuard] },
-
-  // Aquí añadirías las rutas futuras para Mascotas, Veterinarios y Citas
-  { path: 'mascotas', component: MascotasComponent, canActivate: [authGuard] },
-  { path: 'mascotas/new', component: MascotaFormComponent, canActivate: [authGuard] },
-  { path: 'mascotas/edit/:id', component: MascotaFormComponent, canActivate: [authGuard] },
-  
-  { path: 'veterinarios', component: VeterinariosComponent, canActivate: [authGuard] },
-  { path: 'veterinarios/new', component: VeterinarioFormComponent, canActivate: [authGuard] },
-  { path: 'veterinarios/edit/:id', component: VeterinarioFormComponent, canActivate: [authGuard] },
-
-  { path: 'citas', component: CitasComponent, canActivate: [authGuard] },
-  { path: 'citas/new', component: CitaFormComponent, canActivate: [authGuard] },
-
+  { path: 'login', loadComponent: () => import('./features/auth/login/login.component').then(m => m.LoginComponent) },
+  { path: 'dashboard', loadComponent: () => import('./features/dashboard/dashboard.component').then(m => m.DashboardComponent), canActivate: [authGuard] },
+  { path: 'clientes', loadComponent: () => import('./features/clientes/clientes.component').then(m => m.ClientesComponent), canActivate: [authGuard] },
+  { path: 'clientes/new', loadComponent: () => import('./features/clientes/form/cliente-form.component').then(m => m.ClienteFormComponent), canActivate: [authGuard] },
+  { path: 'clientes/edit/:id', loadComponent: () => import('./features/clientes/form/cliente-form.component').then(m => m.ClienteFormComponent), canActivate: [authGuard] },
+  { path: 'mascotas', loadComponent: () => import('./features/mascotas/mascotas.component').then(m => m.MascotasComponent), canActivate: [authGuard] },
+  { path: 'mascotas/new', loadComponent: () => import('./features/mascotas/form/mascota-form.component').then(m => m.MascotaFormComponent), canActivate: [authGuard] },
+  { path: 'mascotas/edit/:id', loadComponent: () => import('./features/mascotas/form/mascota-form.component').then(m => m.MascotaFormComponent), canActivate: [authGuard] },
+  { path: 'veterinarios', loadComponent: () => import('./features/veterinarios/veterinarios.component').then(m => m.VeterinariosComponent), canActivate: [authGuard] },
+  { path: 'veterinarios/new', loadComponent: () => import('./features/veterinarios/form/veterinario-form.component').then(m => m.VeterinarioFormComponent), canActivate: [authGuard] },
+  { path: 'veterinarios/edit/:id', loadComponent: () => import('./features/veterinarios/form/veterinario-form.component').then(m => m.VeterinarioFormComponent), canActivate: [authGuard] },
+  { path: 'citas', loadComponent: () => import('./features/citas/citas.component').then(m => m.CitasComponent), canActivate: [authGuard] },
+  { path: 'citas/new', loadComponent: () => import('./features/citas/form/cita-form.component').then(m => m.CitaFormComponent), canActivate: [authGuard] },
+  { path: 'citas/edit/:id', loadComponent: () => import('./features/citas/form/cita-form.component').then(m => m.CitaFormComponent), canActivate: [authGuard] },
+  { path: 'tratamientos', loadComponent: () => import('./features/tratamientos/tratamientos.component').then(m => m.TratamientosComponent), canActivate: [authGuard] },
+  { path: 'tratamientos/new', loadComponent: () => import('./features/tratamientos/form/tratamiento-form.component').then(m => m.TratamientoFormComponent), canActivate: [authGuard] },
+  { path: 'tratamientos/edit/:id', loadComponent: () => import('./features/tratamientos/form/tratamiento-form.component').then(m => m.TratamientoFormComponent), canActivate: [authGuard] },
+  { path: '', redirectTo: '/dashboard', pathMatch: 'full' },
   { path: '**', redirectTo: '/login' }
 ];

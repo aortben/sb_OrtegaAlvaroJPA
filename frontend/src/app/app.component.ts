@@ -1,10 +1,11 @@
 import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Router, RouterLink, RouterOutlet } from '@angular/router';
+import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
-import { Observable } from 'rxjs';
+import { MatTooltipModule } from '@angular/material/tooltip';
+
 import { AuthService } from './core/services/auth';
 
 @Component({
@@ -14,25 +15,29 @@ import { AuthService } from './core/services/auth';
     CommonModule,
     RouterOutlet,
     RouterLink,
+    RouterLinkActive,
     MatToolbarModule,
     MatButtonModule,
-    MatIconModule
+    MatIconModule,
+    MatTooltipModule
   ],
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.css']
 })
+/**
+ * Componente raíz de la aplicación.
+ * Gestiona el layout principal: si el usuario está logueado muestra la toolbar y el footer,
+ * si no lo está solo muestra el contenido (pantalla de login).
+ */
 export class AppComponent {
-  title = 'Clinica Veterinaria';
-  
-  private authService = inject(AuthService);
+  title = 'Clínica Veterinaria';
+
+  authService = inject(AuthService);
   private router = inject(Router);
 
-  isLoggedIn$: Observable<boolean> = this.authService.isLoggedIn();
-  isAdmin$: Observable<boolean> = new Observable(subscriber => subscriber.next(this.authService.isAdmin()));
-  username$: Observable<string | null> = new Observable(subscriber => subscriber.next(this.authService.getUsername()));
+
 
   logout(): void {
     this.authService.logout();
-    this.router.navigate(['/login']);
   }
 }
