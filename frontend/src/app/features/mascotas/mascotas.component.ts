@@ -37,8 +37,16 @@ export class MascotasComponent implements OnInit {
     public authService = inject(AuthService);
     private router = inject(Router);
 
+    /** 
+     * Método del ciclo de vida de Angular que se ejecuta al iniciar el componente.
+     * Carga la lista inicial de mascotas.
+     */
     ngOnInit(): void { this.loadMascotas(); }
 
+    /**
+     * Llama al servicio para obtener las mascotas con la paginación y búsqueda actuales.
+     * Actualiza la tabla y el total de elementos.
+     */
     loadMascotas(): void {
         this.mascotaService.getAll(this.currentPage, this.pageSize, 'id', this.searchTerm).subscribe({
             next: (res) => { this.dataSource.data = res.content || []; this.totalElements = res.totalElements || 0; },
@@ -46,9 +54,20 @@ export class MascotasComponent implements OnInit {
         });
     }
 
+    /**
+     * Maneja el evento de cambio de página del paginador (MatPaginator).
+     * @param event Objeto con la información de la nueva página.
+     */
     handlePageEvent(event: PageEvent) { this.currentPage = event.pageIndex; this.pageSize = event.pageSize; this.loadMascotas(); }
+    /**
+     * Reinicia a la primera página y recarga las mascotas cuando se realiza una búsqueda.
+     */
     onSearch() { this.currentPage = 0; this.loadMascotas(); }
 
+    /**
+     * Pide confirmación y, si se acepta, elimina una mascota llamando al servicio.
+     * @param id ID de la mascota a eliminar.
+     */
     deleteMascota(id: number): void {
         if (confirm('¿Está seguro de que desea eliminar esta mascota?')) {
             this.mascotaService.delete(id).subscribe({

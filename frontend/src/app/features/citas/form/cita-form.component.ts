@@ -42,6 +42,9 @@ export class CitaFormComponent implements OnInit {
     private route = inject(ActivatedRoute);
     private snackBar = inject(MatSnackBar);
 
+    /**
+     * Crea el grupo de controles para el formulario reactivo con sus respectivas validaciones.
+     */
     constructor() {
         this.form = this.fb.group({
             fechaHora: ['', Validators.required],
@@ -53,6 +56,10 @@ export class CitaFormComponent implements OnInit {
         });
     }
 
+    /**
+     * Obtiene las mascotas y veterinarios disponibles para poblar los selectores del formulario.
+     * Verifica si se está editando una cita existente basándose en los parámetros de la ruta.
+     */
     ngOnInit(): void {
         this.mascotaService.getAll(0, 100).subscribe({ next: (res) => this.mascotas = res.content || [], error: () => { } });
         this.vetService.getAll(0, 100).subscribe({ next: (res) => this.veterinarios = res.content || [], error: () => { } });
@@ -74,6 +81,10 @@ export class CitaFormComponent implements OnInit {
         });
     }
 
+    /**
+     * Envía los datos del formulario al backend para crear una nueva cita o actualizar una existente,
+     * determinando la acción a tomar según el modo de edición.
+     */
     onSubmit() {
         if (this.form.invalid) return;
         const cita: CitaVeterinaria = this.form.value;

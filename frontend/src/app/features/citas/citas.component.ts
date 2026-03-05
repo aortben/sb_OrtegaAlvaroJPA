@@ -33,8 +33,15 @@ export class CitasComponent implements OnInit {
     private snackBar = inject(MatSnackBar);
     public authService = inject(AuthService);
 
+    /**
+     * Inicializa el componente y carga la primera página de citas.
+     */
     ngOnInit(): void { this.load(); }
 
+    /**
+     * Llama al servicio para obtener las citas utilizando los parámetros de paginación y búsqueda.
+     * Actualiza la tabla de datos y el total de registros encontrados.
+     */
     load(): void {
         this.citaService.getAll(this.currentPage, this.pageSize, 'id', this.searchTerm).subscribe({
             next: (res) => { this.dataSource.data = res.content || []; this.totalElements = res.totalElements || 0; },
@@ -42,9 +49,20 @@ export class CitasComponent implements OnInit {
         });
     }
 
+    /**
+     * Controla la paginación cuando el usuario cambia de página o el tamaño de la misma.
+     * @param e Evento emitido por el MatPaginator.
+     */
     handlePageEvent(e: PageEvent) { this.currentPage = e.pageIndex; this.pageSize = e.pageSize; this.load(); }
+    /**
+     * Dispara una nueva búsqueda reiniciando la paginación a la primera página.
+     */
     onSearch() { this.currentPage = 0; this.load(); }
 
+    /**
+     * Muestra un diálogo de confirmación y, de ser aceptado, elimina la cita seleccionada.
+     * @param id Identificador de la cita a eliminar.
+     */
     deleteCita(id: number): void {
         if (confirm('¿Eliminar esta cita?')) {
             this.citaService.delete(id).subscribe({

@@ -35,6 +35,10 @@ export class LoginComponent {
     private router = inject(Router);
     private snackBar = inject(MatSnackBar);
 
+    /**
+     * Maneja el proceso de conexión. Interrumpe si faltan datos.
+     * Emite la petición al backend por medio del AuthService, gestionando el estado de carga y posibles errores de red/credenciales.
+     */
     onSubmit() {
         if (!this.email || !this.password) return;
         this.loading = true;

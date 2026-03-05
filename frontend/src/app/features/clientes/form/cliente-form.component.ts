@@ -32,6 +32,9 @@ export class ClienteFormComponent implements OnInit {
     private route = inject(ActivatedRoute);
     private snackBar = inject(MatSnackBar);
 
+    /**
+     * Define la estructura del formulario de cliente y sus validaciones (requerido, longitud, email).
+     */
     constructor() {
         this.form = this.fb.group({
             nombre: ['', [Validators.required, Validators.minLength(2)]],
@@ -43,6 +46,10 @@ export class ClienteFormComponent implements OnInit {
         });
     }
 
+    /**
+     * Suscripción a los parámetros de la ruta.
+     * Si recibe un 'id', activa el modo edición y carga los datos del cliente correspondiente.
+     */
     ngOnInit(): void {
         this.route.params.subscribe(params => {
             if (params['id']) {
@@ -53,6 +60,10 @@ export class ClienteFormComponent implements OnInit {
         });
     }
 
+    /**
+     * Obtiene los datos de un cliente del servidor y rellena el formulario reactivo.
+     * @param id ID del cliente a cargar.
+     */
     loadCliente(id: number) {
         this.clienteService.getClienteById(id).subscribe({
             next: (cliente) => this.form.patchValue(cliente),
@@ -60,6 +71,10 @@ export class ClienteFormComponent implements OnInit {
         });
     }
 
+    /**
+     * Valida el formulario y lo envía al servidor.
+     * Realiza una petición PUT si es modo edición, o POST si es creación.
+     */
     onSubmit() {
         if (this.form.invalid) return;
         const cliente: Cliente = this.form.value;

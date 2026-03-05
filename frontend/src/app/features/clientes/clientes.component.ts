@@ -45,10 +45,20 @@ export class ClientesComponent implements OnInit {
     private snackBar = inject(MatSnackBar);
     public authService = inject(AuthService);
 
+    /**
+     * Inyecta los servicios necesarios para la gestión de clientes y la navegación.
+     */
     constructor(private clienteService: ClienteService, private router: Router) { }
 
+    /**
+     * Inicializa el componente cargando la primera página de clientes.
+     */
     ngOnInit() { this.loadClientes(); }
 
+    /**
+     * Se ejecuta después de inicializar las vistas.
+     * Se suscribe a los eventos de ordenación de la tabla (MatSort) para recargar los datos cuando el usuario cambia el orden.
+     */
     ngAfterViewInit() {
         if (this.sort) {
             this.sort.sortChange.subscribe((s: Sort) => {
@@ -60,6 +70,10 @@ export class ClientesComponent implements OnInit {
         }
     }
 
+    /**
+     * Llama al servicio para obtener los clientes aplicando la paginación, ordenación y búsqueda actuales.
+     * Si el servidor devuelve un 403 (No autorizado), redirige al login.
+     */
     loadClientes() {
         this.clienteService.fetchClientes(this.currentPage, this.pageSize, this.sortColumn, this.sortDirection, this.searchTerm)
             .subscribe({
@@ -74,14 +88,25 @@ export class ClientesComponent implements OnInit {
             });
     }
 
+    /**
+     * Maneja el cambio de página en el paginador de la tabla.
+     * @param event Objeto con la información de la nueva página seleccionada.
+     */
     handlePageEvent(event: PageEvent) {
         this.currentPage = event.pageIndex;
         this.pageSize = event.pageSize;
         this.loadClientes();
     }
 
+    /**
+     * Reinicia la paginación a la primera página y recarga la lista cuando el usuario realiza una búsqueda.
+     */
     onSearch() { this.currentPage = 0; this.loadClientes(); }
 
+    /**
+     * Solicita confirmación y elimina el cliente especificado, recargando la tabla si tiene éxito.
+     * @param id Identificador único del cliente a eliminar.
+     */
     deleteCliente(id: number) {
         if (confirm('¿Eliminar cliente? Se borrarán también sus mascotas.')) {
             this.clienteService.deleteCliente(id).subscribe({

@@ -38,6 +38,9 @@ export class MascotaFormComponent implements OnInit {
     private route = inject(ActivatedRoute);
     private snackBar = inject(MatSnackBar);
 
+    /**
+     * Construye el formulario reactivo con controles y validaciones para los datos de la mascota.
+     */
     constructor() {
         this.form = this.fb.group({
             nombre: ['', Validators.required],
@@ -49,6 +52,10 @@ export class MascotaFormComponent implements OnInit {
         });
     }
 
+    /**
+     * Al iniciar, carga todos los clientes para el menú desplegable.
+     * Si en la ruta viene un parámetro de ID, asume modo edición y carga los datos de esa mascota.
+     */
     ngOnInit(): void {
         this.clienteService.fetchClientes(0, 100, 'apellidos', 'asc').subscribe({
             next: (res) => this.clientes = res.content || [],
@@ -66,8 +73,17 @@ export class MascotaFormComponent implements OnInit {
         });
     }
 
+    /**
+     * Maneja el cambio en el selector de archivo de imagen.
+     * Toma el archivo seleccionado para posteriormente subirlo en la creación/edición.
+     */
     onFileSelected(event: any) { this.selectedFile = event.target.files[0]; }
 
+    /**
+     * Valida y envía el formulario.
+     * Ejecuta una petición PUT (actualizar) o POST (crear) según corresponda.
+     * Si existe una imagen seleccionada, la sube en una segunda petición una vez guardada la mascota.
+     */
     onSubmit() {
         if (this.form.invalid) return;
         const mascota: Mascota = this.form.value;

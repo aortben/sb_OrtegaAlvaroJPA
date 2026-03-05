@@ -33,8 +33,14 @@ export class TratamientosComponent implements OnInit {
     private snackBar = inject(MatSnackBar);
     public authService = inject(AuthService);
 
+    /**
+     * Inicializa el componente desencadenando la carga inicial de datos.
+     */
     ngOnInit(): void { this.load(); }
 
+    /**
+     * Obtiene los tratamientos del backend correspondientes a la página y término de búsqueda actuales.
+     */
     load(): void {
         this.tratService.getAll(this.currentPage, this.pageSize, 'id', this.searchTerm).subscribe({
             next: (res) => { this.dataSource.data = res.content || []; this.totalElements = res.totalElements || 0; },
@@ -42,9 +48,20 @@ export class TratamientosComponent implements OnInit {
         });
     }
 
+    /**
+     * Controla la selección de nueva página o cambio en el recuento de filas mostradas.
+     * @param e Datos del evento de paginación.
+     */
     handlePageEvent(e: PageEvent) { this.currentPage = e.pageIndex; this.pageSize = e.pageSize; this.load(); }
+    /**
+     * Ejecuta la búsqueda desde el input de texto restableciendo la tabla a la página inicial.
+     */
     onSearch() { this.currentPage = 0; this.load(); }
 
+    /**
+     * Pide validación al usuario para eliminar definitivamente un tratamiento médico de la lista.
+     * @param id Identificador del tratamiento.
+     */
     deleteTratamiento(id: number): void {
         if (confirm('¿Eliminar este tratamiento?')) {
             this.tratService.delete(id).subscribe({

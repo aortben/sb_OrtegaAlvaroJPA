@@ -37,6 +37,9 @@ export class TratamientoFormComponent implements OnInit {
     private route = inject(ActivatedRoute);
     private snackBar = inject(MatSnackBar);
 
+    /**
+     * Prepara el formulario reactivo estableciendo qué campos se precisan y sus requisitos (p. ej. precio no negativo).
+     */
     constructor() {
         this.form = this.fb.group({
             descripcion: ['', Validators.required],
@@ -47,6 +50,10 @@ export class TratamientoFormComponent implements OnInit {
         });
     }
 
+    /**
+     * Se alimenta la select de citas para poder asignar el tratamiento a una visita.
+     * Chequea la URL en busca de un 'id' para diferenciar entre vista de agregar o modificar.
+     */
     ngOnInit(): void {
         this.citaService.getAll(0, 100).subscribe({ next: (res) => this.citas = res.content || [], error: () => { } });
         this.route.params.subscribe(params => {
@@ -61,6 +68,9 @@ export class TratamientoFormComponent implements OnInit {
         });
     }
 
+    /**
+     * Tramita el registro del formulario, determinando si debe crear un tratamiento nuevo o sobreescribir los datos alterados, y regresa al listado.
+     */
     onSubmit() {
         if (this.form.invalid) return;
         const trat: Tratamiento = this.form.value;

@@ -34,6 +34,9 @@ export class VeterinarioFormComponent implements OnInit {
     private route = inject(ActivatedRoute);
     private snackBar = inject(MatSnackBar);
 
+    /**
+     * Inicia la instancia del formulario, estipulando la obligatoriedad de los datos y el formato del correo.
+     */
     constructor() {
         this.form = this.fb.group({
             nombre: ['', Validators.required],
@@ -44,6 +47,10 @@ export class VeterinarioFormComponent implements OnInit {
         });
     }
 
+    /**
+     * Busca en el backend la colección de especialidades para llenar el menú desplegable.
+     * En caso de llevar un ID en los parámetros de la dirección web, entra en modo edición rescatando los detalles.
+     */
     ngOnInit(): void {
         this.vetService.getEspecialidades().subscribe({ next: (e) => this.especialidades = e, error: () => { } });
         this.route.params.subscribe(params => {
@@ -58,6 +65,9 @@ export class VeterinarioFormComponent implements OnInit {
         });
     }
 
+    /**
+     * Maneja el guardado del formulario; comprueba su validez y canaliza la solicitud como un alta o una modificación.
+     */
     onSubmit() {
         if (this.form.invalid) return;
         const vet: Veterinario = this.form.value;

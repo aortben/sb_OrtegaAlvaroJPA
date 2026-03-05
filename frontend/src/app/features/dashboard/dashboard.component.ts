@@ -26,6 +26,9 @@ export class DashboardComponent implements OnInit {
     private dashboardService = inject(DashboardService);
     public authService = inject(AuthService);
 
+    /**
+     * Solicita al backend los datos estadísticos y el reporte de últimas citas, guardándolos en variables locales.
+     */
     ngOnInit(): void {
         this.dashboardService.getDashboard().subscribe({
             next: (data: DashboardData) => {
@@ -36,6 +39,11 @@ export class DashboardComponent implements OnInit {
         });
     }
 
+    /**
+     * Retorna el identificador de un icono de Material Icons que se corresponda con la clave de estadística.
+     * @param key La clave del diccionario (ej. 'totalClientes').
+     * @returns Una cadena con el código del icono (p. ej. 'people').
+     */
     getIcon(key: string): string {
         const icons: { [k: string]: string } = {
             totalClientes: 'people', totalMascotas: 'pets',
@@ -45,6 +53,11 @@ export class DashboardComponent implements OnInit {
         return icons[key] || 'info';
     }
 
+    /**
+     * Transforma la clave interna de la estadística en un rótulo legible para la vista.
+     * @param key Identificador subyacente de la estadística.
+     * @returns El string a enseñar en pantalla.
+     */
     formatLabel(key: string): string {
         const labels: { [k: string]: string } = {
             totalClientes: 'Clientes', totalMascotas: 'Mascotas',
